@@ -348,10 +348,11 @@ def get_params_in_pcmd(pcmd):
 
 
 def substitute_pcmd(pcmd, kargs, safe=False):
-    if safe:
-        return pcmd.safe_substitute(**kargs)
-    else:
-        return pcmd.substitute(**kargs)
+    if not safe:
+        for raw in get_params_in_pcmd(pcmd)[0]:
+            if raw not in kargs:
+                raise KeyError(raw)
+    return pcmd.safe_substitute(**kargs)
 
 
 def get_github_token():
