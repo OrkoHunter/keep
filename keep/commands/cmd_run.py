@@ -44,7 +44,8 @@ def cli(ctx, pattern, arguments, safe, no_confirm):
                 isconfirmed = True
             else:
                 command = f"$ {final_cmd} :: {desc}"
-                isconfirmed = click.confirm(f"Execute\n\t{command}\n?", default=True, err=True)
+                click.echo(f"Execute\n\t{command}", err=True)
+                isconfirmed = click.confirm("?", default=True, err=True)
 
             if isconfirmed:
                 os.system(final_cmd)

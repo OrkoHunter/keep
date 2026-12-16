@@ -31,13 +31,14 @@ def check_update(ctx, forced=False):
         update_check_file = os.path.join(dir_path, 'update_check.txt')
         today = datetime.date.today().strftime("%m/%d/%Y")
         if os.path.exists(update_check_file):
-            date = open(update_check_file, 'r').read()
+            with open(update_check_file, 'r', encoding='utf-8') as f:
+                date = f.read()
         else:
             date = []
         if forced or today != date:
             ctx.update_checked = True
             date = today
-            with open(update_check_file, 'w') as f:
+            with open(update_check_file, 'w', encoding='utf-8') as f:
                 f.write(date)
             r = requests.get("https://pypi.org/pypi/keep/json").json()
             version = r['info']['version']
@@ -81,7 +82,7 @@ def list_commands(ctx):
                 table.table_data[i + 1][j] = '\n'.join(wrap(data, max_width))
 
     table.inner_row_border = True
-    print(table.table)
+    click.echo(table.table)
 
 
 def log(ctx, message):
@@ -186,10 +187,11 @@ def save_command(cmd, desc, alias=""):
     json_path = os.path.join(dir_path, 'commands.json')
     commands = {}
     if os.path.exists(json_path):
-        commands = json.loads(open(json_path, 'r').read())
+        with open(json_path, 'r', encoding='utf-8') as f:
+            commands = json.load(f)
     fields = {'desc': desc, 'alias': alias}
     commands[cmd] = fields
-    with open(json_path, 'w') as f:
+    with open(json_path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(commands))
 
 
@@ -198,9 +200,10 @@ def save_note(name, note):
     json_path = os.path.join(dir_path, 'notes.json')
     notes = {}
     if os.path.exists(json_path):
-        notes = json.loads(open(json_path, 'r').read())
+        with open(json_path, 'r', encoding='utf-8') as f:
+            notes = json.load(f)
     notes[name] = note
-    with open(json_path, 'w') as f:
+    with open(json_path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(notes))
 
 
@@ -209,9 +212,10 @@ def save_command_set(name, commands):
     json_path = os.path.join(dir_path, 'sets.json')
     sets = {}
     if os.path.exists(json_path):
-        sets = json.loads(open(json_path, 'r').read())
+        with open(json_path, 'r', encoding='utf-8') as f:
+            sets = json.load(f)
     sets[name] = commands
-    with open(json_path, 'w') as f:
+    with open(json_path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(sets))
 
 
@@ -219,13 +223,14 @@ def read_commands():
     json_path = os.path.join(dir_path, 'commands.json')
     if not os.path.exists(json_path):
         return None
-    commands = json.loads(open(json_path, 'r').read())
+    with open(json_path, 'r', encoding='utf-8') as f:
+        commands = json.load(f)
     return commands
 
 
 def write_commands(commands):
     json_path = os.path.join(dir_path, 'commands.json')
-    with open(json_path, 'w') as f:
+    with open(json_path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(commands))
 
 
@@ -359,7 +364,7 @@ def get_github_token():
     token = None
 
     if os.path.exists(token_file_path):
-        with open(token_file_path) as token_file:
+        with open(token_file_path, encoding='utf-8') as token_file:
             token = json.load(token_file)
 
     if not token or 'token' not in token or not token['token']:

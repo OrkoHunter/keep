@@ -13,7 +13,8 @@ def cli(ctx, pattern):
         if selected >= 0:
             cmd, desc = matches[selected]
             command = "$ {} :: {}".format(cmd, desc)
-            if click.confirm("Remove\n\t{}\n\n?".format(command), default=True):
+            click.echo("Remove\n\t{}\n".format(command))
+            if click.confirm("?", default=True):
                 utils.remove_command(cmd)
                 click.echo('Command successfully removed!')
     elif matches == []:
