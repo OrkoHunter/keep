@@ -14,7 +14,7 @@ def cli(ctx, shell):
 
     if shell == 'zsh':
         for cmd, fields in commands.items():
-            print("{cmd}:{desc}".format(cmd=cmd, desc=fields['desc']))
+            click.echo("{cmd}:{desc}".format(cmd=cmd, desc=fields['desc']))
     elif shell == 'bash':
         for cmd in commands.keys():
-            print(quote(cmd))
+            click.echo(quote(cmd))

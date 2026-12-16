@@ -23,6 +23,6 @@ def cli(ctx):
         pass
 
     """Using `w+` so it create the file if doesn't exist (Issue #64)"""
-    with open(commands_file_path, 'w+') as commands_file:
+    with open(commands_file_path, 'w+', encoding='utf-8') as commands_file:
         commands_file.write(gist.files['commands.json'].content)
     click.echo("Done!")

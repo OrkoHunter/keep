@@ -13,7 +13,7 @@ def cli(ctx):
     dir_path = os.path.join(os.path.expanduser('~'), '.keep', '.credentials')
     existing_token = None
     if os.path.exists(dir_path):
-        with open(dir_path) as f:
+        with open(dir_path, encoding='utf-8') as f:
             existing_token = json.load(f)
 
         if click.confirm('[CRITICAL] Reset token saved in ~/.keep/.credentials ?',
@@ -36,7 +36,7 @@ def cli(ctx):
                                         description='Backup for keep - https://github.com/OrkoHunter/keep')
         gist_id = gist.id
 
-    with open(dir_path, 'w') as f:
+    with open(dir_path, 'w', encoding='utf-8') as f:
         json.dump({'token': token, 'gist': gist_id}, f)
 
     click.echo("Done! Gist URL - https://gist.github.com/" + gist_id)
