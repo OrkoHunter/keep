@@ -1,4 +1,5 @@
 import os
+import re
 import click
 from keep import cli, utils
 
@@ -39,6 +40,14 @@ def cli(ctx, pattern, arguments, safe, no_confirm):
                     kargs[r] = val
 
             final_cmd = utils.substitute_pcmd(pcmd, kargs, safe)
+
+            if re.match(r'^\s*export(?:\s|$)', final_cmd):
+                click.secho(
+                    "Warning: 'export' runs in a subshell and cannot modify "
+                    "environment variables in your parent shell.",
+                    fg='yellow',
+                    err=True,
+                )
 
             if no_confirm:
                 isconfirmed = True
